@@ -3,196 +3,569 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Privacy Policy | ProServis</title>
-  <meta name="description" content="Privacy policy for ProServis." />
+  <title>Privacy Policy | Yanda</title>
+  <meta name="description" content="Privacy policy for the Yanda rental and property management app." />
   <style>
     :root {
-      color-scheme: light;
-      --bg: #f7f3ee;
-      --ink: #1e1a14;
-      --muted: #5a5249;
-      --accent: #c35a2f;
-      --card: #fffaf4;
-      --border: #e3d6c7;
+      color-scheme: light dark;
+      --primary: #0F766E;
+      --secondary: #14B8A6;
+      --accent: #F59E0B;
+      --bg: #FAFAF9;
+      --card: #FFFFFF;
+      --ink: #1F2937;
+      --muted: #6B7280;
+      --border: #E5E7EB;
+      --surface-muted: #F3F4F6;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --primary: #14B8A6;
+        --secondary: #0F766E;
+        --accent: #FBBF24;
+        --bg: #0F172A;
+        --card: #1E293B;
+        --ink: #F8FAFC;
+        --muted: #94A3B8;
+        --border: #334155;
+        --surface-muted: #334155;
+      }
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, serif;
-      background: radial-gradient(1200px 600px at 10% -10%, #ffe9d6 0%, transparent 60%),
-                  radial-gradient(900px 500px at 110% 10%, #e6f3e6 0%, transparent 55%),
-                  var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(1100px 520px at 8% -12%, rgba(20, 184, 166, 0.18) 0%, transparent 62%),
+        radial-gradient(900px 460px at 108% 4%, rgba(245, 158, 11, 0.14) 0%, transparent 58%),
+        var(--bg);
+      background-attachment: fixed;
       color: var(--ink);
-      line-height: 1.6;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
     header {
-      padding: 48px 20px 20px;
+      padding: 56px 20px 12px;
       text-align: center;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      color: var(--primary);
+      border: 1px solid var(--border);
+      background: var(--card);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .brand::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
     }
     header h1 {
       margin: 0 0 8px;
       font-size: 2.25rem;
-      letter-spacing: 0.5px;
+      letter-spacing: -0.5px;
     }
     header p {
       margin: 0;
       color: var(--muted);
-      font-size: 1rem;
+      font-size: 0.98rem;
     }
     main {
-      max-width: 860px;
-      margin: 0 auto 60px;
+      max-width: 880px;
+      margin: 24px auto 64px;
       padding: 0 20px;
     }
     section {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 24px;
+      padding: 24px 26px;
       margin: 18px 0;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
     }
     h2 {
       margin: 0 0 12px;
-      font-size: 1.35rem;
-      color: var(--accent);
+      font-size: 1.28rem;
+      color: var(--primary);
+      letter-spacing: -0.2px;
     }
-    ul {
-      padding-left: 18px;
-      margin: 8px 0 0;
+    h3 {
+      margin: 20px 0 6px;
+      font-size: 1rem;
+      color: var(--ink);
     }
+    p { margin: 0 0 10px; }
+    p:last-child { margin-bottom: 0; }
+    ul { padding-left: 20px; margin: 8px 0 0; }
+    li { margin-bottom: 6px; }
     a {
-      color: var(--accent);
+      color: var(--primary);
       text-decoration: underline;
       text-decoration-thickness: 2px;
       text-underline-offset: 3px;
     }
+    .note {
+      background: var(--surface-muted);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .toc ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 4px 18px;
+    }
+    .toc li { margin: 0; }
+    .toc a { text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.94rem;
+    }
+    .table-wrap { overflow-x: auto; }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    tr:last-child td { border-bottom: none; }
     footer {
       text-align: center;
       color: var(--muted);
-      padding: 20px;
-      font-size: 0.95rem;
+      padding: 8px 20px 40px;
+      font-size: 0.92rem;
     }
     @media (max-width: 600px) {
-      header h1 { font-size: 1.8rem; }
+      header { padding-top: 40px; }
+      header h1 { font-size: 1.75rem; }
       section { padding: 18px; }
     }
   </style>
 </head>
 <body>
   <header>
+    <div class="brand">Yanda</div>
     <h1>Privacy Policy</h1>
-    <p>Last updated: March 12, 2026</p>
+    <p>Last updated: 6 August 2026</p>
   </header>
 
   <main>
-    <section>
-      <h2>Overview</h2>
-      <p>
-        This Privacy Policy explains how ProServis ("we", "us", or "our") collects, uses,
-        and shares information when you use the ProServis app, website, and related services
-        (collectively, the "Services"). By using the Services, you agree to the practices
-        described in this Policy.
-      </p>
-    </section>
-
-    <section>
-      <h2>Information We Collect</h2>
-      <p>We collect information in the following categories:</p>
+    <section class="toc">
+      <h2>Contents</h2>
       <ul>
-        <li><strong>Account and profile data:</strong> name, email, phone number, and optional profile details.</li>
-        <li><strong>Service data:</strong> requests, bookings, messages, and preferences related to service providers.</li>
-        <li><strong>Payment data:</strong> payment method details and transaction metadata (processed by our payment partners).</li>
-        <li><strong>Device and usage data:</strong> device identifiers, IP address, app version, and interaction logs.</li>
-        <li><strong>Location data:</strong> approximate or precise location when you enable location features.</li>
+        <li><a href="#overview">1. Overview</a></li>
+        <li><a href="#roles">2. Who uses Yanda</a></li>
+        <li><a href="#collect">3. Information we collect</a></li>
+        <li><a href="#dontcollect">4. What we do not collect</a></li>
+        <li><a href="#use">5. How we use information</a></li>
+        <li><a href="#share">6. How information is shared</a></li>
+        <li><a href="#processors">7. Service providers</a></li>
+        <li><a href="#permissions">8. Device permissions</a></li>
+        <li><a href="#retention">9. Data retention</a></li>
+        <li><a href="#rights">10. Your rights and choices</a></li>
+        <li><a href="#deletion">11. Deleting your account</a></li>
+        <li><a href="#security">12. Security</a></li>
+        <li><a href="#children">13. Children's privacy</a></li>
+        <li><a href="#transfers">14. International transfers</a></li>
+        <li><a href="#changes">15. Changes to this policy</a></li>
+        <li><a href="#contact">16. Contact us</a></li>
       </ul>
     </section>
 
-    <section>
-      <h2>How We Use Information</h2>
+    <section id="overview">
+      <h2>1. Overview</h2>
+      <p>
+        This Privacy Policy explains how Yanda ("we", "us", or "our") collects, uses, and
+        shares information when you use the Yanda mobile app and the related backend services
+        (together, the "Services").
+      </p>
+      <p>
+        Yanda is a rental and property management platform. It lets property owners and agents
+        list and manage properties, lets renters browse listings and book viewings, and lets
+        the people involved in a tenancy communicate and keep track of rent. This Policy
+        describes the information that flows through those features.
+      </p>
+      <p>By using the Services, you agree to the practices described here.</p>
+    </section>
+
+    <section id="roles">
+      <h2>2. Who uses Yanda</h2>
+      <p>
+        What we collect about you depends on how you use the app. An account can hold more
+        than one of these roles at once:
+      </p>
       <ul>
-        <li>Provide, maintain, and improve the Services.</li>
-        <li>Connect customers with service providers and facilitate bookings.</li>
-        <li>Process payments, refunds, and dispute resolution.</li>
-        <li>Communicate with you about updates, security alerts, and support requests.</li>
-        <li>Detect, prevent, and investigate fraud or misuse.</li>
+        <li><strong>Visitors:</strong> people browsing public listings without an account.</li>
+        <li><strong>Renters:</strong> people searching for a home, booking viewings, and holding a tenancy.</li>
+        <li><strong>Landlords:</strong> property owners managing buildings, units, tenancies, and rent.</li>
+        <li><strong>Agents:</strong> professionals listing and managing individual properties.</li>
+        <li><strong>Caretakers:</strong> people given access by a landlord to help manage specific buildings.</li>
       </ul>
     </section>
 
-    <section>
-      <h2>How We Share Information</h2>
-      <p>We may share information with:</p>
+    <section id="collect">
+      <h2>3. Information we collect</h2>
+
+      <h3>Account and profile data</h3>
       <ul>
-        <li><strong>Service providers:</strong> to fulfill your requests and manage bookings.</li>
-        <li><strong>Vendors:</strong> analytics, hosting, customer support, and payment processing partners.</li>
-        <li><strong>Legal authorities:</strong> if required by law or to protect our rights and users.</li>
-        <li><strong>Business transfers:</strong> in connection with a merger, acquisition, or asset sale.</li>
+        <li>Your email address and/or phone number, used to create and sign in to your account.</li>
+        <li>Your display name and preferred language (English or French).</li>
+        <li>The roles held by your account and its status.</li>
+      </ul>
+      <p class="note">
+        Sign-in is handled by Amazon Cognito. Your password is managed by Cognito and is never
+        stored by us in readable form.
+      </p>
+
+      <h3>Property and portfolio data</h3>
+      <ul>
+        <li>Building and unit details you enter: names, descriptions, rent amounts, and currency.</li>
+        <li>Property addresses — street address, city, region, and optional map coordinates that you set for a property.</li>
+        <li>Photos of buildings and units that you upload.</li>
+      </ul>
+
+      <h3>Listing and marketplace data</h3>
+      <ul>
+        <li>Listings you publish, including property details, photos, and location.</li>
+        <li>The contact name and phone number shown on a listing so interested renters can reach you.</li>
+      </ul>
+
+      <h3>Viewing bookings</h3>
+      <ul>
+        <li>Your name and phone number when you request a viewing.</li>
+        <li>The time slot you request, any note you add, and the outcome of the request.</li>
+        <li>Any viewing fee, discount, or loyalty points applied to the booking.</li>
+      </ul>
+
+      <h3>Tenancy and rent data</h3>
+      <ul>
+        <li>Tenancy records linking a renter to a unit, including start and end dates.</li>
+        <li>Rent obligations, payment records, receipts, and payouts.</li>
+        <li>Payment records are either confirmed through a mobile money aggregator or entered manually by a landlord or caretaker as a record of cash received.</li>
+        <li>Subscription plan and status for landlords and agents, and any subscription payment requests.</li>
+      </ul>
+
+      <h3>Invitations</h3>
+      <ul>
+        <li>When a landlord or caretaker invites a renter, the renter's phone number and name are used to create and match the invitation.</li>
+      </ul>
+
+      <h3>Messages</h3>
+      <ul>
+        <li>Messages you send through the in-app chat, along with sender identity and timestamps.</li>
+        <li>Chat content is stored with Google Firebase (Cloud Firestore), not in our main database.</li>
+      </ul>
+
+      <h3>Notifications</h3>
+      <ul>
+        <li>A push notification token for your device, stored with Google Firebase so we can deliver notifications.</li>
+        <li>A record of notifications sent to you and in-app notification items.</li>
+      </ul>
+
+      <h3>Loyalty points and referrals</h3>
+      <ul>
+        <li>Your points balance and a ledger of how points were earned and redeemed.</li>
+        <li>Your referral code and referrals attributed to it.</li>
+      </ul>
+
+      <h3>Technical and activity data</h3>
+      <ul>
+        <li>Server request logs, which include IP address, timestamps, and the endpoints called.</li>
+        <li>App version and basic device information needed to deliver notifications and support you.</li>
+        <li>Audit records of significant actions taken within a property portfolio, including who performed them and when.</li>
+      </ul>
+
+      <h3>Data stored on your device</h3>
+      <ul>
+        <li>A local cache of your data so the app works with a poor connection, plus app settings such as your language choice.</li>
+        <li>This local data is removed when you uninstall the app.</li>
       </ul>
     </section>
 
-    <section>
-      <h2>Data Retention</h2>
-      <p>
-        We retain personal information for as long as necessary to provide the Services,
-        comply with legal obligations, resolve disputes, and enforce our agreements. We
-        may anonymize or aggregate data for analytics and product improvements.
-      </p>
-    </section>
-
-    <section>
-      <h2>Your Choices</h2>
+    <section id="dontcollect">
+      <h2>4. What we do not collect</h2>
       <ul>
-        <li>Access, update, or delete your account information in the app settings.</li>
-        <li>Control device permissions for location, notifications, and contacts.</li>
-        <li>Opt out of marketing emails by using the unsubscribe link.</li>
+        <li><strong>No device location tracking.</strong> The app does not request access to your device's GPS or location. Map coordinates in the app describe a property and are entered by the person managing it.</li>
+        <li><strong>No advertising.</strong> We do not serve ads, and we do not use advertising identifiers or ad networks.</li>
+        <li><strong>No third-party behavioural analytics or tracking SDKs.</strong></li>
+        <li><strong>No sale of personal information.</strong> We do not sell your personal information, and we do not share it for cross-context behavioural advertising.</li>
+        <li><strong>No card details.</strong> Yanda does not collect or store card numbers.</li>
+        <li><strong>No access to your contacts.</strong></li>
       </ul>
     </section>
 
-    <section>
-      <h2>Security</h2>
+    <section id="use">
+      <h2>5. How we use information</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Purpose</th><th>Information used</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Create and secure your account, and decide what you may access</td>
+              <td>Account and profile data, roles, technical data</td>
+            </tr>
+            <tr>
+              <td>Publish listings and let renters find properties</td>
+              <td>Property, listing, and photo data</td>
+            </tr>
+            <tr>
+              <td>Arrange and confirm viewings</td>
+              <td>Viewing bookings, name and phone number</td>
+            </tr>
+            <tr>
+              <td>Manage tenancies, rent due, payments, and receipts</td>
+              <td>Tenancy and rent data</td>
+            </tr>
+            <tr>
+              <td>Let the parties to a property or tenancy communicate</td>
+              <td>Messages, profile names</td>
+            </tr>
+            <tr>
+              <td>Send you reminders and updates about your bookings, rent, and messages</td>
+              <td>Notification token, account data</td>
+            </tr>
+            <tr>
+              <td>Run loyalty points and referrals</td>
+              <td>Points ledger, referral codes</td>
+            </tr>
+            <tr>
+              <td>Manage landlord and agent subscriptions</td>
+              <td>Subscription and payment request data</td>
+            </tr>
+            <tr>
+              <td>Keep the Services safe, investigate misuse, and resolve disputes</td>
+              <td>Audit records, technical data</td>
+            </tr>
+            <tr>
+              <td>Provide support and fix problems</td>
+              <td>Account data, technical data</td>
+            </tr>
+            <tr>
+              <td>Meet legal, tax, and accounting obligations</td>
+              <td>Rent, payment, and account records</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="share">
+      <h2>6. How information is shared</h2>
       <p>
-        We use administrative, technical, and physical safeguards designed to protect your
-        information. No method of transmission or storage is completely secure, so we cannot
-        guarantee absolute security.
+        Yanda is a platform that connects people, so some of your information is visible to
+        other users. This is what each party can see:
+      </p>
+      <ul>
+        <li><strong>On a public listing:</strong> the property details, photos, location, and the contact name and phone number provided for that listing are visible to anyone browsing the app.</li>
+        <li><strong>When you request a viewing:</strong> your name, phone number, requested time, and any note are shared with the landlord or agent who owns the listing, and with caretakers assigned to that building.</li>
+        <li><strong>Within a tenancy:</strong> the landlord, their assigned caretakers, and the renter can see the tenancy record, rent due, and payment history relevant to them.</li>
+        <li><strong>In chat:</strong> your display name and the messages you send are visible to the other participants in that conversation.</li>
+        <li><strong>Caretakers</strong> only see data for the specific buildings a landlord has assigned to them.</li>
+      </ul>
+      <p>We also share information with:</p>
+      <ul>
+        <li><strong>Service providers</strong> that run our infrastructure, listed in the next section.</li>
+        <li><strong>Legal authorities</strong> where required by law, or to protect our rights, our users, or the public.</li>
+        <li><strong>A successor</strong> in connection with a merger, acquisition, or sale of assets. We will tell you if this happens and your information becomes subject to a different policy.</li>
+      </ul>
+    </section>
+
+    <section id="processors">
+      <h2>7. Service providers</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Provider</th><th>What it handles</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Amazon Web Services</td>
+              <td>Hosting, the application database, uploaded photos, and sign-in through Amazon Cognito. Processed in the United States (<em>us-east-1</em>).</td>
+            </tr>
+            <tr>
+              <td>Google Firebase</td>
+              <td>Real-time chat storage (Cloud Firestore), push notification delivery (Firebase Cloud Messaging), and device notification tokens.</td>
+            </tr>
+            <tr>
+              <td>Mobile money providers</td>
+              <td>Where a rent or subscription payment is made through mobile money, the provider processes the transaction and returns a confirmation reference.</td>
+            </tr>
+            <tr>
+              <td>Email and SMS delivery providers</td>
+              <td>Sending account verification codes, invitations, and service notices.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        These providers may only process your information to deliver their service to us, under
+        contract, and not for their own purposes.
       </p>
     </section>
 
-    <section>
-      <h2>Children's Privacy</h2>
+    <section id="permissions">
+      <h2>8. Device permissions</h2>
+      <p>The app asks for these permissions, and only when you use the related feature:</p>
+      <ul>
+        <li><strong>Camera</strong> — to take a photo to add to a building or unit listing.</li>
+        <li><strong>Photo library</strong> — to choose an existing photo to add to a building or unit listing.</li>
+        <li><strong>Notifications</strong> — to send you alerts about viewings, rent, and messages.</li>
+      </ul>
       <p>
-        The Services are not directed to children under 13 (or the minimum age in your
-        jurisdiction). We do not knowingly collect personal information from children.
+        You can refuse or withdraw any of these permissions in your device settings. The rest of
+        the app continues to work; only the related feature is unavailable.
       </p>
     </section>
 
-    <section>
-      <h2>International Transfers</h2>
+    <section id="retention">
+      <h2>9. Data retention</h2>
+      <ul>
+        <li><strong>Account and profile data</strong> is kept while your account is active.</li>
+        <li><strong>Listings</strong> are kept while published, and for a period afterwards so they can be republished or restored.</li>
+        <li><strong>Viewing bookings and messages</strong> are kept so both parties keep a record of what was agreed.</li>
+        <li><strong>Rent, payment, receipt, and payout records</strong> are kept for as long as required for accounting, tax, and dispute resolution, even after an account closes. These records belong to both parties to the tenancy.</li>
+        <li><strong>Audit and server logs</strong> are kept for a limited period for security and troubleshooting.</li>
+      </ul>
       <p>
-        Your information may be processed in countries other than your own. We take steps
-        to ensure an adequate level of protection for cross-border data transfers.
+        When information is no longer needed, we delete it or anonymise it so it can no longer
+        be linked to you.
       </p>
     </section>
 
-    <section>
-      <h2>Changes to This Policy</h2>
+    <section id="rights">
+      <h2>10. Your rights and choices</h2>
+      <ul>
+        <li><strong>Access and correction:</strong> view and edit your profile, properties, and listings in the app at any time.</li>
+        <li><strong>Deletion:</strong> request deletion of your account and personal data — see the next section.</li>
+        <li><strong>A copy of your data:</strong> ask us for an export of the personal information we hold about you.</li>
+        <li><strong>Objection and restriction:</strong> ask us to stop or limit a particular use of your information.</li>
+        <li><strong>Notifications:</strong> turn push notifications off in your device settings, and unsubscribe from marketing emails using the link in the email. We will still send essential service messages, such as account security notices.</li>
+        <li><strong>Complaints:</strong> if you are in a jurisdiction with a data protection authority, you may lodge a complaint with it.</li>
+      </ul>
       <p>
-        We may update this Privacy Policy from time to time. If we make material changes,
-        we will notify you through the Services or by other means.
+        To exercise any of these, email <a href="mailto:privacy@yanda.app">privacy@yanda.app</a>.
+        We respond within 30 days. We may ask you to verify your identity before we act.
       </p>
     </section>
 
-    <section>
-      <h2>Contact Us</h2>
+    <section id="deletion">
+      <h2>11. Deleting your account</h2>
       <p>
-        If you have questions about this Privacy Policy, contact us at
-        <a href="mailto:privacy@proservis.app">privacy@proservis.app</a>.
-        If you prefer a mailing address, add it here: [Company Name, Address].
+        To delete your Yanda account and the personal data associated with it, email
+        <a href="mailto:privacy@yanda.app">privacy@yanda.app</a> from the address on your account,
+        or send the request from within the app's support option. We will confirm the request and
+        complete it within 30 days.
+      </p>
+      <p>What is deleted:</p>
+      <ul>
+        <li>Your sign-in credentials, profile, and preferences.</li>
+        <li>Your notification tokens and in-app notification history.</li>
+        <li>Your loyalty points balance and referral code.</li>
+        <li>Listings and property records you own, unless a live tenancy depends on them.</li>
+      </ul>
+      <p>What may be retained, and why:</p>
+      <ul>
+        <li>Rent, payment, receipt, and payout records, where we must keep them for accounting, tax, or an unresolved dispute. These are retained for the period the law requires and then deleted.</li>
+        <li>Messages you sent remain visible to the other participant in that conversation, shown against a removed account.</li>
+        <li>Records needed to prevent fraud or abuse.</li>
+      </ul>
+    </section>
+
+    <section id="security">
+      <h2>12. Security</h2>
+      <ul>
+        <li>All traffic between the app and our servers is encrypted in transit using HTTPS.</li>
+        <li>Data is encrypted at rest by our infrastructure providers.</li>
+        <li>Access is enforced per role and per property: landlords, agents, caretakers, and renters can each only reach the records they are entitled to, and this is enforced on the server rather than in the app.</li>
+        <li>Significant actions on a portfolio are recorded in an audit trail.</li>
+      </ul>
+      <p>
+        No method of transmission or storage is completely secure, so we cannot guarantee absolute
+        security. If a breach affects your personal information, we will notify you and the relevant
+        authorities as required by law.
+      </p>
+    </section>
+
+    <section id="children">
+      <h2>13. Children's privacy</h2>
+      <p>
+        The Services are intended for adults entering into rental arrangements. They are not
+        directed to children under 16, or the minimum age in your jurisdiction if higher, and we
+        do not knowingly collect personal information from them. If you believe a child has
+        provided us with personal information, contact us and we will delete it.
+      </p>
+    </section>
+
+    <section id="transfers">
+      <h2>14. International transfers</h2>
+      <p>
+        Yanda serves users in Africa, while our infrastructure providers process and store data in
+        the United States and other countries. Your information will therefore be transferred
+        outside your country of residence.
+      </p>
+      <p>
+        Where such a transfer is subject to data protection law, we rely on appropriate safeguards,
+        including standard contractual clauses with our providers, to ensure your information keeps
+        an equivalent level of protection.
+      </p>
+    </section>
+
+    <section id="changes">
+      <h2>15. Changes to this policy</h2>
+      <p>
+        We may update this Privacy Policy as the Services evolve. The "last updated" date at the
+        top of this page always reflects the current version. If we make material changes, we will
+        notify you in the app or by email before they take effect.
+      </p>
+    </section>
+
+    <section id="contact">
+      <h2>16. Contact us</h2>
+      <p>
+        Questions, requests, or complaints about this Policy or your personal information:
+      </p>
+      <ul>
+        <li>Email: <a href="mailto:privacy@yanda.app">privacy@yanda.app</a></li>
+        <li>Postal address: [Legal entity name, street address, city, country]</li>
+      </ul>
+      <p class="note">
+        Replace the bracketed postal address with your registered company details before
+        submitting the app to the App Store or Google Play — both stores expect a reachable
+        publisher address alongside the privacy contact.
       </p>
     </section>
   </main>
 
   <footer>
-    &copy; 2026 ProServis. All rights reserved.
+    &copy; 2026 Yanda. All rights reserved.
   </footer>
 </body>
 </html>
